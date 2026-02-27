@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>برقية البشمهندس صالح محروس - الإصدار الفاخر</title>
+    <title>برقية تهنئة العيد - البشمهندس صالح محروس</title>
     <style>
         body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #0f0c29; font-family: 'Arial', sans-serif; }
         
+        /* الستائر */
         .curtain { position: fixed; top: 0; width: 50%; height: 100%; background: #800000; z-index: 20; transition: all 1.5s ease-in-out; }
         .left-curtain { left: 0; border-right: 3px solid #ffd700; }
         .right-curtain { right: 0; border-left: 3px solid #ffd700; }
 
+        /* زر الفتح */
         #openBtn {
             position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
             z-index: 25; padding: 20px 40px; font-size: 22px; font-weight: bold;
@@ -19,6 +21,7 @@
         }
         #openBtn:hover { transform: translate(-50%, -50%) scale(1.1); background: #fff; }
 
+        /* المحتوى */
         .content {
             height: 100vh; display: flex; flex-direction: column; justify-content: center;
             align-items: center; text-align: center; color: gold; opacity: 0; transition: opacity 2s;
@@ -39,22 +42,40 @@
 
     <div class="curtain left-curtain"></div>
     <div class="curtain right-curtain"></div>
+    
     <button id="openBtn" onclick="openSurprise()">افتح برقية العيد ✉️</button>
 
     <div class="content">
         <canvas id="confetti-canvas"></canvas>
+        
         <h1 style="font-size: 3.5rem; margin: 0; z-index: 10; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">عيد مبارك سعيد! ✨</h1>
-        <p id="userNameDisplay" style="font-size: 1.5rem; z-index: 10;">تقبل الله طاعاتكم وعساكم من عواده</p>
+        
+        <p id="userNameDisplay" style="font-size: 1.8rem; z-index: 10; color: #fff; margin: 15px 0;">كل عام وأنت بخير</p>
+        
+        <p style="font-size: 1.2rem; z-index: 10; color: gold;">تقبل الله طاعاتكم وعساكم من عواده</p>
+
         <div class="signature">
             هذه البرقية مقدمة من البشمهندس: <br>
             <strong style="color: #ffd700; font-size: 1.6rem;">صالح محروس</strong>
         </div>
+        
         <button class="replay-btn" onclick="location.reload()">إعادة تشغيل العرض 🔄</button>
     </div>
 
     <audio id="eidAudio" loop><source src="audio.mp3" type="audio/mpeg"></audio>
 
     <script>
+        // 1. إدارة الاسم من الرابط
+        function checkName() {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name');
+            if (name) {
+                document.getElementById('userNameDisplay').innerText = "كل عام وأنت بخير يا " + name + " ❤️";
+            }
+        }
+        window.onload = checkName;
+
+        // 2. إدارة الزينة والتراكم
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -70,7 +91,7 @@
         class Particle {
             constructor() {
                 this.x = Math.random() * canvas.width;
-                this.y = -Math.random() * 500; // يبدأ من أماكن متفاوتة فوق الشاشة
+                this.y = -Math.random() * 500;
                 this.size = Math.random() * 7 + 4;
                 this.color = colors[Math.floor(Math.random() * colors.length)];
                 this.speedY = Math.random() * 2 + 2;
@@ -78,7 +99,7 @@
                 this.rotation = Math.random() * 360;
                 this.rotationSpeed = Math.random() * 4 + 1;
                 this.isStatic = false;
-                this.landedY = canvas.height - (Math.random() * 15); // مكان الهبوط العشوائي في الأرضية
+                this.landedY = canvas.height - (Math.random() * 20); 
             }
             update() {
                 if (!this.isStatic) {
@@ -110,16 +131,19 @@
             requestAnimationFrame(animate);
         }
 
+        // 3. فتح الموقع
         function openSurprise() {
-            document.getElementById('eidAudio').play().catch(() => {});
+            document.getElementById('eidAudio').play().catch(() => {
+                console.log("الصوت محتاج تفاعل يدوي");
+            });
             document.getElementById('bodyTag').classList.add('opened');
             document.getElementById('openBtn').style.display = 'none';
             
-            // توليد 500 قطعة زينة لتراكم كثيف
+            // توليد 500 قطعة زينة مكثفة
             for(let i=0; i<500; i++) {
                 setTimeout(() => {
                     particles.push(new Particle());
-                }, i * 8); // تقليل الوقت بين كل قطعة لزيادة الكثافة
+                }, i * 8);
             }
             animate();
         }
